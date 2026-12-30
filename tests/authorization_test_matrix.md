@@ -1,6 +1,6 @@
 # Authorization test matrix — V1 producer slice
 
-Status: **planned; not executed**. This document records expected behavior, not test evidence.
+Status: **Gateway G01–G08 passed locally; downstream D01–D07 not executed.** Local results are not deployed AgentCore integration evidence.
 
 ## Gateway policy
 
@@ -44,3 +44,22 @@ When current authorization cannot be established, do not fall back to a stale JW
 - Run the gateway cases through a real Cedar evaluator with a representative schema and entities; validate against the actual gateway's generated schema before deployment.
 - Implement and execute downstream tests with a fake or mocked registry and storage client; verify denied cases do not call content retrieval.
 - Record observed decisions, pass/fail status, and environment. Keep local results separate from live AWS integration evidence.
+
+## Local gateway test results — 2026-12-30
+
+Cedar WASM evaluator version 4.16.0, Node.js test runner. Representative schema, no AWS calls.
+
+- Schema validation: passed with no validation errors or warnings.
+- G01–G08: 8/8 passed, including missing-tag checks with no evaluation errors.
+- Overall: 9 tests, 9 passed, 0 failed.
+- Downstream tests D01–D07: not implemented or executed.
+
+Reproduce from the repository root using Node.js 20+ and npm:
+
+```bash
+cd tests
+npm ci
+npm test
+```
+
+The harness reads the committed policy file directly. Validate actual gateway-generated schema and run enforcement integration tests before deploying. No cloud deployment or costs were incurred.
