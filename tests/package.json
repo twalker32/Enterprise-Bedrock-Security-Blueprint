@@ -1,0 +1,11 @@
+{
+  "name": "bedrock-blueprint-authorization-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test cedar.test.cjs"
+  },
+  "dependencies": {
+    "@cedar-policy/cedar-wasm": "4.16.0"
+  }
+}
